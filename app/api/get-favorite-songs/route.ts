@@ -1,6 +1,6 @@
 import { respData, respErr } from "@/utils/resp";
 
-import { getUserFavoriteSongs } from "@/models/song";
+import { getUserFavoriteSongs } from "@/models/favorite_song";
 import { getUserUuid } from "@/services/user";
 
 export async function POST(req: Request) {
