@@ -3,6 +3,7 @@ import { respData, respErr } from "@/utils/resp";
 
 import { formatSong } from "@/services/song";
 import { getSongInfo } from "@/services/suno";
+import { getUserUuid } from "@/services/user";
 
 export const maxDuration = 120;
 
@@ -14,7 +15,7 @@ export async function POST(req: Request) {
     }
 
     let song = await findByUuid(uuid);
-    if (song) {
+    if (song && song.status === "complete") {
       return respData(song);
     }
 
@@ -25,7 +26,11 @@ export async function POST(req: Request) {
 
     song = formatSong(data[0], false);
 
-    await insertRow(song);
+    song.user_uuid = await getUserUuid();
+
+    if (song.status === "complete") {
+      await insertRow(song);
+    }
 
     return respData(song);
   } catch (e) {
