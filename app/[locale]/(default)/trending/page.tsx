@@ -2,6 +2,7 @@ import Crumb from "../_components/crumb";
 import { Metadata } from "next";
 import { Nav } from "@/types/nav";
 import Playlist from "../_components/playlist";
+import Tab from "../_components/tab";
 import { getTranslations } from "next-intl/server";
 import { getTrendingSongs } from "@/models/song";
 
@@ -46,11 +47,12 @@ export default async function () {
       <Crumb navs={crumbNavs} />
 
       <div className="flex items-center justify-between mb-4">
-        <div className="space-y-2">
+        <div className="space-y-4">
           <h1 className="text-2xl font-semibold tracking-tight">
             {t("trending")}
           </h1>
           <p className="text-sm text-muted-foreground"></p>
+          <Tab type="trending" />
         </div>
       </div>
 
